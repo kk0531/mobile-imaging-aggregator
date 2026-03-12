@@ -1,0 +1,22 @@
+{
+  "name": "mobile-imaging-aggregator",
+  "version": "1.0.0",
+  "description": "手机影像技术资讯聚合器 - 每日自动抓取各大厂商影像技术和论文",
+  "main": "src/aggregator.js",
+  "scripts": {
+    "start": "node src/aggregator.js",
+    "build": "node src/aggregator.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/mobile-imaging-aggregator.git"
+  },
+  "author": "",
+  "license": "MIT"
+}

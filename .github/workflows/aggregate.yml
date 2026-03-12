@@ -1,0 +1,48 @@
+name: Daily Imaging News Aggregator
+
+on:
+  schedule:
+    # 每天北京时间 8:00、12:00、18:00 运行
+    - cron: '0 0 * * *'   # UTC 0:00 = 北京 8:00
+    - cron: '0 4 * * *'   # UTC 4:00 = 北京 12:00
+    - cron: '0 10 * * *'  # UTC 10:00 = 北京 18:00
+  workflow_dispatch:  # 允许手动触发
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  aggregate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: 📥 检出代码
+        uses: actions/checkout@v4
+      
+      - name: 🟢 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: 📦 安装依赖
+        run: npm ci
+      
+      - name: 🚀 运行抓取脚本
+        run: npm run build
+      
+      - name: 📤 部署到 GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          force_orphan: true
+          commit_message: '📰 每日更新：${{ github.event.head_commit.message || "自动聚合手机影像技术资讯" }}'
+      
+      - name: 📊 输出摘要
+        run: |
+          echo "✅ 聚合完成！"
+          echo "🌐 访问地址：https://YOUR_USERNAME.github.io/mobile-imaging-aggregator/"
+          echo "📱 网站已自动更新"

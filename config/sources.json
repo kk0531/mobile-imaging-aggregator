@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "name": "华为影像",
+      "url": "https://consumer.huawei.com/en/blog/",
+      "rss": "https://consumer.huawei.com/en/blog/feed/",
+      "keywords": ["camera", "imaging", "photography", "影像", "相机", "XMAGE"]
+    },
+    {
+      "name": "小米影像",
+      "url": "https://www.mi.com/global/blog",
+      "rss": null,
+      "keywords": ["camera", "imaging", "Leica", "影像", "摄影"]
+    },
+    {
+      "name": "OPPO 影像",
+      "url": "https://www.oppo.com/en/newsroom/",
+      "rss": null,
+      "keywords": ["camera", "imaging", "Hasselblad", "影像"]
+    },
+    {
+      "name": "vivo 影像",
+      "url": "https://www.vivo.com/en-us/newsroom",
+      "rss": null,
+      "keywords": ["camera", "imaging", "Zeiss", "影像", "V-series"]
+    },
+    {
+      "name": "GSMArena Camera",
+      "url": "https://www.gsmarena.com/news.php3?s=camera",
+      "rss": "https://www.gsmarena.com/rss/news.php3?s=camera",
+      "keywords": ["camera", "imaging", "photography"]
+    },
+    {
+      "name": "Android Authority Camera",
+      "url": "https://www.androidauthority.com/camera/",
+      "rss": "https://www.androidauthority.com/camera/feed/",
+      "keywords": ["camera", "imaging", "computational photography"]
+    },
+    {
+      "name": "PetaPixel Mobile",
+      "url": "https://petapixel.com/category/mobile/",
+      "rss": "https://petapixel.com/category/mobile/feed/",
+      "keywords": ["mobile", "smartphone", "camera"]
+    },
+    {
+      "name": "XDA Camera",
+      "url": "https://www.xda-developers.com/category/camera-photos/",
+      "rss": "https://www.xda-developers.com/category/camera-photos/feed/",
+      "keywords": ["camera", "GCam", "imaging"]
+    },
+    {
+      "name": "arXiv CS-CV",
+      "url": "https://arxiv.org/list/cs.CV/recent",
+      "rss": "https://arxiv.org/rss/cs.CV",
+      "keywords": ["computational photography", "image processing", "mobile"]
+    }
+  ]
+}
