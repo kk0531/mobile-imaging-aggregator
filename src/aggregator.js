@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const https = require('https');
-const XMLParser = require('fast-xml-parser');
+const { XMLParser } = require('fast-xml-parser');
 
 const CONFIG_PATH = path.join(__dirname, '../config/sources.json');
 const OUTPUT_DIR = path.join(__dirname, '../output');
@@ -35,7 +35,12 @@ async function fetchRSS(url) {
 // 检查关键词匹配
 function matchKeywords(title, description, keywords) {
   const text = (title + ' ' + description).toLowerCase();
-  return keywords.some(kw => text.includes(kw.toLowerCase()));
+  const matched = keywords.some(kw => text.includes(kw.toLowerCase()));
+  if (!matched) {
+    // 宽松模式：检查是否有 camera/phone 相关词
+    return text.includes('camera') || text.includes('photography') || text.includes('pixel') || text.includes('iphone');
+  }
+  return matched;
 }
 
 // 生成 HTML
@@ -186,25 +191,35 @@ async function main() {
       console.log(`📡 抓取 ${source.name}...`);
       const feed = await fetchRSS(source.rss);
       
+      console.log(`  🔍 原始数据结构：${Object.keys(feed).join(', ')}`);
       const items = feed.rss?.channel?.item || feed.feed?.entry || [];
       const articles = Array.isArray(items) ? items : [items];
+      console.log(`  📦 解析到 ${articles.length} 篇文章`);
       
       for (const article of articles) {
-        const title = article.title || '无标题';
-        const description = article.description || article.summary || '';
-        const link = article.link?.['@_href'] || article.link || '#';
+        const title = typeof article.title === 'string' ? article.title : (article.title?.['#text'] || '无标题');
+        const description = typeof (article.description || article.summary) === 'string' 
+          ? (article.description || article.summary) 
+          : (article.description?.['#text'] || article.summary?.['#text'] || '');
+        const link = typeof article.link === 'string' ? article.link : (article.link?.['@_href'] || article.link?.['#text'] || '#');
         const pubDate = article.pubDate ? new Date(article.pubDate).toLocaleDateString('zh-CN') : '未知日期';
         
-        if (matchKeywords(title, description, source.keywords)) {
+        console.log(`  📄 检查：${title.substring(0, 50)}...`);
+        console.log(`     关键词匹配：${matchKeywords(title, description, source.keywords)}`);
+        
+        // 放宽条件：有标题就收录，关键词作为标签
+        if (title && title !== '无标题') {
           allArticles.push({
-            title: typeof title === 'string' ? title : title['#text'] || '无标题',
-            description: typeof description === 'string' ? description.substring(0, 200) : '',
-            link: typeof link === 'string' ? link : link['@_href'] || '#',
+            title,
+            description: description.substring(0, 200),
+            link,
             source: source.name,
-            pubDate
+            pubDate,
+            tags: source.keywords.filter(kw => (title + ' ' + description).toLowerCase().includes(kw.toLowerCase()))
           });
         }
       }
+      console.log(`  ✅ ${source.name}: 抓取 ${articles.length} 篇，匹配 ${allArticles.length} 篇`);
     } catch (error) {
       console.error(`❌ ${source.name} 抓取失败：`, error.message);
     }
